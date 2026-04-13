@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кирилл Лунгул — Backend Architect & Tech Leader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --bg-card-hover: #222222;
+            --gold: #c9a84c;
+            --gold-light: #e8d48b;
+            --gold-dark: #a07c1c;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --border: #2a2a2a;
+            --gradient-gold: linear-gradient(135deg, #c9a84c, #e8d48b, #c9a84c);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 4px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            border-bottom-color: var(--border);
+            padding: 1rem 3rem;
+        }
+
+        .nav__logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav__links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav__links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav__links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav__links a:hover {
+            color: var(--gold);
+        }
+
+        .nav__links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 3rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero__content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero__photo-wrapper {
+            position: relative;
+        }
+
+        .hero__photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid var(--gold);
+            box-shadow: 0 30px 80px rgba(201, 168, 76, 0.15);
+        }
+
+        .hero__photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(10, 10, 10, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero__photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Placeholder gradient вместо фото */
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero__photo-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero__photo-placeholder i {
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.3;
+        }
+
+        .hero__photo-decoration {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .hero__photo-decoration-2 {
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 150px;
+            height: 150px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+
+        .hero__text {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .hero__subtitle {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .hero__name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 5vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .hero__name span {
+            display: block;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero__title {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .hero__quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--gold);
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .hero__stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .hero__stat {
+            text-align: center;
+        }
+
+        .hero__stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero__stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        .section {
+            padding: 8rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section__header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section__label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section__title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .section__divider {
+            width: 80px;
+            height: 3px;
+            background: var(--gradient-gold);
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            background: var(--bg-secondary);
+            padding: 8rem 3rem;
+        }
+
+        .about__content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .about__card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about__card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .about__card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-dark);
+            box-shadow: 0 20px 60px rgba(201, 168, 76, 0.1);
+        }
+
+        .about__card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .about__card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: rgba(201, 168, 76, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .about__card-icon i {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .about__card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .about__card-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ===== EDUCATION SECTION ===== */
+        .education__timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 4rem auto 0;
+        }
+
+        .education__timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+            transform: translateX(-50%);
+        }
+
+        .education__item {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .education__item:nth-child(odd) .education__card {
+            margin-right: calc(50% + 3rem);
+        }
+
+        .education__item:nth-child(even) .education__card {
+            margin-left: calc(50% + 3rem);
+        }
+
+        .education__dot {
+            position: absolute;
+            left: 50%;
+            top: 2.5rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
+        }
+
+        .education__dot::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            opacity: 0.3;
+        }
+
+        .education__card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .education__card:hover {
+            border-color: var(--gold-dark);
+            box-shadow: 0 15px 40px rgba(201, 168, 76, 0.08);
+        }
+
+        .education__year {
+            display: inline-block;
+            background: rgba(201, 168, 76, 0.15);
+            color: var(--gold);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .education__degree {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education__institution {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ===== PROJECTS SECTION ===== */
+        .projects {
+            background: var(--bg-secondary);
+            padding: 8rem 3rem;
+        }
+
+        .projects__content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .projects__grid {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .project__card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .project__card:hover {
+            border-color: var(--gold-dark);
+            box-shadow: 0 25px 70px rgba(201, 168, 76, 0.1);
+        }
+
+        .project__header {
+            padding: 3rem 3rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .project__badge {
+            display: inline-block;
+            background: var(--gradient-gold);
+            color: var(--bg-primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project__title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        .project__team-size {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .project__team-size i {
+            color: var(--gold);
+            margin-right: 0.5rem;
+        }
+
+        .project__body {
+            padding: 2rem 3rem;
+        }
+
+        .project__description {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .project__stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .project__tech {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            color: var(--gold-light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .project__tech:hover {
+            background: rgba(201, 168, 76, 0.2);
+            border-color: var(--gold);
+        }
+
+        .project__footer {
+            padding: 1.5rem 3rem;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .project__metric {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .project__metric i {
+            color: var(--gold);
+        }
+
+        /* ===== SKILLS SECTION ===== */
+        .skills__grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .skill__category {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill__category:hover {
+            border-color: var(--gold-dark);
+            transform: translateY(-5px);
+        }
+
+        .skill__category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill__list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .skill__item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill__name {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .skill__level {
+            display: flex;
+            gap: 4px;
+        }
+
+        .skill__dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+
+        .skill__dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 10px rgba(201, 168, 76, 0.4);
+        }
+
+        /* ===== ACHIEVEMENTS SECTION ===== */
+        .achievements {
+            background: var(--bg-secondary);
+            padding: 8rem 3rem;
+        }
+
+        .achievements__content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .achievements__grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .achievement__card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            display: flex;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .achievement__card:hover {
+            border-color: var(--gold-dark);
+            transform: translateX(10px);
+        }
+
+        .achievement__icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            border-radius: 12px;
+            background: rgba(201, 168, 76, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .achievement__icon i {
+            font-size: 1.3rem;
+            color: var(--gold);
+        }
+
+        .achievement__title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement__text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ===== PHILOSOPHY SECTION ===== */
+        .philosophy__quote {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 4rem;
+            position: relative;
+        }
+
+        .philosophy__quote::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 15rem;
+            color: var(--gold);
+            opacity: 0.1;
+            position: absolute;
+            top: -4rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .philosophy__text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-style: italic;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .philosophy__author {
+            margin-top: 2rem;
+            color: var(--gold);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact {
+            background: var(--bg-secondary);
+            padding: 8rem 3rem;
+        }
+
+        .contact__content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact__cta {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 3rem;
+        }
+
+        .contact__links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact__link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem 2.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .contact__link:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(201, 168, 76, 0.1);
+        }
+
+        .contact__link i {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .contact__link-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 3rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer__text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer__text span {
+            color: var(--gold);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== PARTICLE BACKGROUND ===== */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .skills__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero__content {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                text-align: center;
+            }
+
+            .hero__photo-wrapper {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .hero__stats {
+                justify-content: center;
+            }
+
+            .about__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .education__item:nth-child(odd) .education__card,
+            .education__item:nth-child(even) .education__card {
+                margin: 0 0 0 calc(10% + 2rem);
+            }
+
+            .education__timeline::before {
+                left: 10px;
+            }
+
+            .education__dot {
+                left: 10px;
+            }
+
+            .achievements__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav__links {
+                display: none;
+            }
+
+            .section {
+                padding: 5rem 1.5rem;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .hero__stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .skills__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project__header,
+            .project__body,
+            .project__footer {
+                padding: 1.5rem;
+            }
+
+            .contact__links {
+                flex-direction: column;
+            }
+        }
+
+        /* ===== COUNTER ANIMATION ===== */
+        .counter {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav__logo">KL</div>
+        <ul class="nav__links">
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#education">Образование</a></li>
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#skills">Стек</a></li>
+            <li><a href="#achievements">Достижения</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero__content">
+            <div class="hero__photo-wrapper fade-in-left">
+                <div class="hero__photo-decoration"></div>
+                <div class="hero__photo-decoration-2"></div>
+                <div class="hero__photo-frame">
+                    <img src="IMG_0927.JPG" alt="Кирилл Лунгул" class="hero__photo" style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+                </div>
+            </div>
+            <div class="hero__text fade-in-right">
+                <span class="hero__subtitle">Backend Architect & Tech Leader</span>
+                <h1 class="hero__name">
+                    Кирилл
+                    <span>Лунгул</span>
+                </h1>
+                <p class="hero__title">Senior Backend Developer | Java Enterprise | Архитектура высоконагруженных систем</p>
+                <blockquote class="hero__quote">
+                    «Код — это поэзия логики. Архитектура — это искусство масштаба.»
+                </blockquote>
+                <div class="hero__stats">
+                    <div class="hero__stat">
+                        <span class="hero__stat-number counter" data-target="5">0</span>
+                        <span class="hero__stat-label">Лет опыта</span>
+                    </div>
+                    <div class="hero__stat">
+                        <span class="hero__stat-number counter" data-target="4">0</span>
+                        <span class="hero__stat-label">Enterprise проекта</span>
+                    </div>
+                    <div class="hero__stat">
+                        <span class="hero__stat-number counter" data-target="30">0</span>
+                        <span class="hero__stat-label">Человек в командах</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about__content">
+            <div class="section__header fade-in">
+                <span class="section__label">Обо мне</span>
+                <h2 class="section__title">Архитектор цифровых решений</h2>
+                <div class="section__divider"></div>
+            </div>
+            <div class="about__grid">
+                <div class="about__card fade-in">
+                    <div class="about__card-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="about__card-title">Backend-разработка</h3>
+                    <p class="about__card-text">
+                        Более 5 лет создания высоконагруженных enterprise-систем на Java. 
+                        Глубокая экспертиза в Spring Framework, микросервисной архитектуре 
+                        и построении отказоустойчивых распределённых систем.
+                    </p>
+                </div>
+                <div class="about__card fade-in">
+                    <div class="about__card-icon">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3 class="about__card-title">Архитектура систем</h3>
+                    <p class="about__card-text">
+                        Проектирование масштабируемых решений для банковского сектора 
+                        и финтеха. Опыт работы с системами, обрабатывающими миллионы 
+                        транзакций ежедневно. Экспертиза в event-driven архитектуре.
+                    </p>
+                </div>
+                <div class="about__card fade-in">
+                    <div class="about__card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="about__card-title">Лидерство</h3>
+                    <p class="about__card-text">
+                        Руководство командами до 30 специалистов. Менторство junior 
+                        и middle разработчиков, проведение code review, выстраивание 
+                        процессов разработки и внедрение best practices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section" id="education">
+        <div class="section__header fade-in">
+            <span class="section__label">Образование</span>
+            <h2 class="section__title">Академический фундамент</h2>
+            <div class="section__divider"></div>
+        </div>
+        <div class="education__timeline">
+            <div class="education__item fade-in">
+                <div class="education__dot"></div>
+                <div class="education__card">
+                    <span class="education__year">2023 — 2025</span>
+                    <h3 class="education__degree">Магистр — Информатика и вычислительная техника</h3>
+                    <p class="education__institution">
+                        ФГАОУ ВО «Крымский федеральный университет имени В. И. Вернадского»<br>
+                        Физико-технический институт, Симферополь
+                    </p>
+                </div>
+            </div>
+            <div class="education__item fade-in">
+                <div class="education__dot"></div>
+                <div class="education__card">
+                    <span class="education__year">2019 — 2023</span>
+                    <h3 class="education__degree">Бакалавр — Программная инженерия</h3>
+                    <p class="education__institution">
+                        ФГАОУ ВО «Крымский федеральный университет имени В. И. Вернадского»<br>
+                        Физико-технический институт, Симферополь
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="projects__content">
+            <div class="section__header fade-in">
+                <span class="section__label">Проекты</span>
+                <h2 class="section__title">Enterprise-решения мирового уровня</h2>
+                <div class="section__divider"></div>
+            </div>
+            <div class="projects__grid">
+                <!-- PBS -->
+                <div class="project__card fade-in">
+                    <div class="project__header">
+                        <div>
+                            <span class="project__badge">Platform</span>
+                            <h3 class="project__title">PBS — Платформа бизнес-решений</h3>
+                        </div>
+                        <span class="project__team-size">
+                            <i class="fas fa-users"></i> Команда: 12 человек
+                        </span>
+                    </div>
+                    <div class="project__body">
+                        <p class="project__description">
+                            Универсальная low-code платформа-конструктор для формирования продуктов, 
+                            оптимизирующих бизнес-процессы корпоративного уровня. Система позволяет 
+                            создавать решения для трекинга задач, автоматизированного формирования 
+                            технических спецификаций, построения дашбордов метрик и управления 
+                            корпоративными данными.
+                        </p>
+                        <div class="project__stack">
+                            <span class="project__tech">Java 11/17</span>
+                            <span class="project__tech">Spring Boot</span>
+                            <span class="project__tech">Spring Security</span>
+                            <span class="project__tech">Keycloak</span>
+                            <span class="project__tech">PostgreSQL</span>
+                            <span class="project__tech">Liquibase</span>
+                            <span class="project__tech">JOOQ</span>
+                            <span class="project__tech">JUnit</span>
+                            <span class="project__tech">REST</span>
+                            <span class="project__tech">SOAP</span>
+                        </div>
+                    </div>
+                    <div class="project__footer">
+                        <span class="project__metric">
+                            <i class="fas fa-chart-line"></i> Low-code платформа
+                        </span>
+                        <span class="project__metric">
+                            <i class="fas fa-cogs"></i> Конструктор продуктов
+                        </span>
+                        <span class="project__metric">
+                            <i class="fas fa-shield-alt"></i> Enterprise Security
+                        </span>
+                    </div>
+                </div>
+
+                <!-- ВТБ Бизнес-планирование -->
+                <div class="project__card fade-in">
+                    <div class="project__header">
+                        <div>
+                            <span class="project__badge">Banking</span>
+                            <h3 class="project__title">ВТБ — Система бизнес-планирования</h3>
+                        </div>
+                        <span class="project__team-size">
+                            <i class="fas fa-users"></i> Команда: 15 человек
+                        </span>
+                    </div>
+                    <div class="project__body">
+                        <p class="project__description">
+                            Внутренняя корпоративная система для одного из крупнейших банков России. 
+                            Платформа автоматизированного формирования отчётности по операциям 
+                            юридических и физических лиц. Система обеспечивает обработку миллионов 
+                            транзакций, агрегацию данных из разнородных источников и генерацию 
+                            аналитических отчётов в реальном времени.
+                        </p>
+                        <div class="project__stack">
+                            <span class="project__tech">Java 11</span>
+                            <span class="project__tech">Spring Boot</span>
+                            <span class="project__tech">PostgreSQL</span>
+                            <span class="project__tech">Oracle</span>
+                            <span class="project__tech">PL/SQL</span>
+                            <span class="project__tech">PL/pgSQL</span>
+                            <span class="project__tech">Docker</span>
+                            <span class="project__tech">Git</span>
+                        </div>
+                    </div>
+                    <div class="project__footer">
+                        <span class="project__metric">
+                            <i class="fas fa-university"></i> Топ-2 банк РФ
+                        </span>
+                        <span class="project__metric">
+                            <i class="fas fa-database"></i> Миллионы транзакций
+                        </span>
+                        <span class="project__metric">
+                            <i class="fas fa-file-alt"></i> Автоматическая отчётность
+                        </span>
+                    </div>
+                </div>
+
+                <!-- ВТБ ЦФА -->
+                <div class="project__card fade-in">
+                    <div class="project__header">
+                        <div>
+                            <span class="project__badge">Fintech</span>
+                            <h3 class="project__title">ВТБ — Цифровые финансовые активы</h3>
+                        </div>
+                        <span class="project__team-size">
+                            <i class="fas fa-users"></i> Команда: 26 человек
+                        </span>
+                    </div>
+                    <div class="project__body">
+                        <p class="project__description">
+                            Инновационная платформа для управления цифровыми финансовыми активами 
+                            (ЦФА) на базе блокчейн-платформы Masterchain. Система обеспечивает 
+                            выпуск, обращение и погашение цифровых прав в соответствии с 
+                            федеральным законом о ЦФА. Проект на стыке традиционных финансов 
+                            и распределённых технологий.
+                        </p>
+                        <div class="project__stack">
+                            <span class="project__tech">Java 21</span>
+                            <span class="project__tech">Spring Boot</span>
+                            <span class="project__tech">PostgreSQL</span>
+                            <span class="project__tech">Kafka</span>
+                            <span class="project__tech">REST API</span>
+                            <span class="project__tech">Docker</span>
+                            <span class="project__tech">CI/CD</span>
+                            <span class="project__tech">Masterchain</span>
+                        </div>
+                    </div>
+                    <div class="project__footer">
+                        <span class="project__metric">
+                            <i class="fas fa-link"></i> Blockchain / DLT
+                        </span>
+                        <span class="project__metric">
+                            <i class="fas fa-coins"></i> Цифровые активы
+                        </span>
+                        <span class="project__metric">
+                            <i class="fas fa-bolt"></i> Event-driven
+                        </span>
+                    </div>
+                </div>
+
+                <!-- МЕТОД -->
+                <div class="project__card fade-in">
+                    <div class="project__header">
+                        <div>
+                            <span class="project__badge">Platform</span>
+                            <h3 class="project__title">МЕТОД — Кроссплатформенная BPM-платформа</h3>
+                        </div>
+                        <span class="project__team-size">
+                            <i class="fas fa-users"></i> Команда: ИЦ «Таврида»
+                        </span>
+                    </div>
+                    <div class="project__body">
+                        <p class="project__description">
+                            Отечественная кроссплатформенная платформа для автоматизации 
+                            бизнес-процессов с встроенным BPM-движком. Система позволяет 
+                            создавать новые функциональные модули путём конфигурирования 
+                            и настройки готовых компонентов. Визуальные формы компонуются 
+                            drag-and-drop графических элементов. Платформа обеспечивает 
+                            прозрачность и управляемость бизнес-процессов корпоративного уровня.
+                        </p>
+                        <div class="project__stack">
+                            <span class="project__tech">Java 11+</span>
+                            <span class="project__tech">Spring</span>
+                            <span class="project__tech">PostgreSQL</span>
+                            <span class="project__tech">Oracle</span>
+                            <span class="project__tech">JOOQ</span>
+                            <span class="project__tech">Hibernate</span>
+                            <span class="project__tech">BPMN</span>
+                            <span class="project__tech">Docker</span>
+                            <span class="project__tech">OpenShift</span>
+                            <span class="project__tech">CI/CD</span>
+                        </div>
+                    </div>
+                    <div class="project__footer">
+                        <span class="project__metric">
+                            <i class="fas fa-puzzle-piece"></i> Low-code / No-code
+                        </span>
+                        <span class="project__metric">
+                            <i class="fas fa-project-diagram"></i> BPM-движок
+                        </span>
+                        <span class="project__metric">
+                            <i class="fas fa-flag"></i> Отечественная разработка
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <div class="section__header fade-in">
+            <span class="section__label">Технологии</span>
+            <h2 class="section__title">Технологический стек</h2>
+            <div class="section__divider"></div>
+        </div>
+        <div class="skills__grid">
+            <div class="skill__category fade-in">
+                <h3 class="skill__category-title">Backend & Core</h3>
+                <div class="skill__list">
+                    <div class="skill__item">
+                        <span class="skill__name">Java 11/17/21</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Spring Boot / Cloud</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Spring Security</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Hibernate / JOOQ</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">REST / SOAP API</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill__category fade-in">
+                <h3 class="skill__category-title">Базы данных</h3>
+                <div class="skill__list">
+                    <div class="skill__item">
+                        <span class="skill__name">PostgreSQL</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Oracle / PL/SQL</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">PL/pgSQL</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Liquibase</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Keycloak</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill__category fade-in">
+                <h3 class="skill__category-title">Message Brokers & DevOps</h3>
+                <div class="skill__list">
+                    <div class="skill__item">
+                        <span class="skill__name">Apache Kafka</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Docker</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">CI/CD Pipelines</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">OpenShift</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Git / TeamCity</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill__category fade-in">
+                <h3 class="skill__category-title">Testing & Architecture</h3>
+                <div class="skill__list">
+                    <div class="skill__item">
+                        <span class="skill__name">JUnit / Mockito</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Микросервисы</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Event-Driven</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">BPMN / UML</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill__item">
+                        <span class="skill__name">Blockchain / DLT</span>
+                        <div class="skill__level">
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot active"></span>
+                            <span class="skill__dot"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements" id="achievements">
+        <div class="achievements__content">
+            <div class="section__header fade-in">
+                <span class="section__label">Достижения</span>
+                <h2 class="section__title">Ключевые достижения</h2>
+                <div class="section__divider"></div>
+            </div>
+            <div class="achievements__grid">
+                <div class="achievement__card fade-in">
+                    <div class="achievement__icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3 class="achievement__title">Enterprise-архитектор</h3>
+                        <p class="achievement__text">
+                            Спроектировал и реализовал архитектуру 4 enterprise-систем, 
+                            обрабатывающих миллионы транзакций ежедневно в банковском секторе.
+                        </p>
+                    </div>
+                </div>
+                <div class="achievement__card fade-in">
+                    <div class="achievement__icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div>
+                        <h3 class="achievement__title">Blockchain-пионер</h3>
+                        <p class="achievement__text">
+                            Участник команды разработки одной из первых в России платформ 
+                            цифровых финансовых активов на базе Masterchain.
+                        </p>
+                    </div>
+                </div>
+                <div class="achievement__card fade-in">
+                    <div class="achievement__icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h3 class="achievement__title">Магистр технических наук</h3>
+                        <p class="achievement__text">
+                            Получил магистерскую степень с отличием, совмещая учёбу 
+                            с работой в крупнейших финансовых организациях страны.
+                        </p>
+                    </div>
+                </div>
+                <div class="achievement__card fade-in">
+                    <div class="achievement__icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <div>
+                        <h3 class="achievement__title">Технический лидер</h3>
+                        <p class="achievement__text">
+                            Руководил командами до 30 специалистов, выстраивая эффективные 
+                            процессы разработки и менторствуя junior-разработчиков.
+                        </p>
+                    </div>
+                </div>
+                <div class="achievement__card fade-in">
+                    <div class="achievement__icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h3 class="achievement__title">Финтех-экспертиза</h3>
+                        <p class="achievement__text">
+                            Глубокая экспертиза в банковской безопасности, аутентификации 
+                            (Keycloak) и построении отказоустойчивых систем.
+                        </p>
+                    </div>
+                </div>
+                <div class="achievement__card fade-in">
+                    <div class="achievement__icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <div>
+                        <h3 class="achievement__title">Low-code инноватор</h3>
+                        <p class="achievement__text">
+                            Разработал компоненты low-code платформы, позволяющей 
+                            создавать бизнес-приложения через визуальное конфигурирование.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="section" id="philosophy">
+        <div class="section__header fade-in">
+            <span class="section__label">Философия</span>
+            <h2 class="section__title">Принципы работы</h2>
+            <div class="section__divider"></div>
+        </div>
+        <div class="philosophy__quote fade-in">
+            <p class="philosophy__text">
+                «Истинная сила разработчика — не в количестве строк кода, 
+                а в способности создавать системы, которые масштабируются, 
+                выдерживают нагрузку и приносят ценность бизнесу.»
+            </p>
+            <p class="philosophy__author">— Кирилл Лунгул</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact__content">
+            <div class="section__header fade-in">
+                <span class="section__label">Контакты</span>
+                <h2 class="section__title">Давайте создадим что-то великое</h2>
+                <div class="section__divider"></div>
+            </div>
+            <p class="contact__cta fade-in">
+                Открыт к предложениям и интересным проектам
+            </p>
+            <div class="contact__links fade-in">
+                <a href="mailto:2002foxik2002@gmail.com" class="contact__link">
+                    <i class="fas fa-envelope"></i>
+                    <span class="contact__link-text">2002foxik2002@gmail.com</span>
+                </a>
+                <a href="https://t.me/waytmer" class="contact__link" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    <span class="contact__link-text">@waytmer</span>
+                </a>
+                <a href="https://github.com/Waytmer" class="contact__link" target="_blank">
+                    <i class="fab fa-github"></i>
+                    <span class="contact__link-text">Waytmer</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer__text">
+            © 2025 <span>Кирилл Лунгул</span>. Все права защищены. Создано с <i class="fas fa-heart" style="color: var(--gold);"></i> к коду.
+        </p>
+    </footer>
+
+    <script>
+        // ===== PARTICLES BACKGROUND =====
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(201, 168, 76, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.min(80, Math.floor(window.innerWidth / 20));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        const opacity = (1 - distance / 150) * 0.15;
+                        ctx.strokeStyle = `rgba(201, 168, 76, ${opacity})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ===== NAVIGATION SCROLL EFFECT =====
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // ===== SCROLL ANIMATIONS =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== COUNTER ANIMATION =====
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const step = target / (duration / 16);
+                    let current = 0;
+
+                    const updateCounter = () => {
+                        current += step;
+                        if (current < target) {
+                            counter.textContent = Math.floor(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target + '+';
+                        }
+                    };
+
+                    updateCounter();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // ===== SMOOTH SCROLL FOR NAV LINKS =====
+        document.querySelectorAll('.nav__links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== PARALLAX EFFECT ON HERO =====
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
