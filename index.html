@@ -413,6 +413,288 @@
             line-height: 1.7;
         }
 
+        /* ===== PERSONAL SECTION ===== */
+        .personal {
+            padding: 8rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .personal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(201, 168, 76, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(201, 168, 76, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .personal__content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .personal__intro {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+
+        .personal__intro-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .personal__grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .personal__card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .personal__card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .personal__card:hover {
+            border-color: var(--gold-dark);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(201, 168, 76, 0.08);
+        }
+
+        .personal__card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .personal__card-icon {
+            width: 70px;
+            height: 70px;
+            min-width: 70px;
+            border-radius: 50%;
+            background: rgba(201, 168, 76, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .personal__card-icon i {
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+
+        .personal__card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .personal__card-subtitle {
+            font-size: 0.85rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.3rem;
+        }
+
+        .personal__card-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .personal__card-text p {
+            margin-bottom: 1rem;
+        }
+
+        .personal__card-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .personal__tea-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .personal__tea-tag {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            color: var(--gold-light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Fantasy card special styling */
+        .personal__card--fantasy {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(201, 168, 76, 0.05) 100%);
+            border-color: rgba(201, 168, 76, 0.3);
+        }
+
+        .personal__card--fantasy:hover {
+            border-color: var(--gold);
+            box-shadow: 0 25px 60px rgba(201, 168, 76, 0.15);
+        }
+
+        .personal__fantasy-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .personal__fantasy-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .personal__fantasy-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .personal__fantasy-link:hover {
+            color: var(--gold-light);
+            gap: 1rem;
+        }
+
+        .personal__fantasy-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .personal__fantasy-emblem {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: rgba(201, 168, 76, 0.05);
+        }
+
+        .personal__fantasy-emblem::before {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .personal__fantasy-emblem::after {
+            content: '';
+            position: absolute;
+            inset: -30px;
+            border-radius: 50%;
+            border: 1px dashed rgba(201, 168, 76, 0.1);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .personal__fantasy-emblem i {
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.6;
+        }
+
+        .personal__hobbies {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .personal__hobby {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .personal__hobby:hover {
+            border-color: var(--gold-dark);
+            transform: translateY(-5px);
+        }
+
+        .personal__hobby-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(201, 168, 76, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .personal__hobby-icon i {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .personal__hobby-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .personal__hobby-text {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
         /* ===== EDUCATION SECTION ===== */
         .education__timeline {
             position: relative;
@@ -1000,6 +1282,7 @@
         <div class="nav__logo">KL</div>
         <ul class="nav__links">
             <li><a href="#about">Обо мне</a></li>
+            <li><a href="#personal">О себе</a></li>
             <li><a href="#education">Образование</a></li>
             <li><a href="#projects">Проекты</a></li>
             <li><a href="#skills">Стек</a></li>
@@ -1021,7 +1304,7 @@
             <div class="hero__text fade-in-right">
                 <span class="hero__subtitle">Backend Architect & Tech Leader</span>
                 <h1 class="hero__name">
-                    Кирилл
+                    Кирилл Александрович
                     <span>Лунгул</span>
                 </h1>
                 <p class="hero__title">Senior Backend Developer | Java Enterprise | Архитектура высоконагруженных систем</p>
@@ -1087,6 +1370,164 @@
                         и middle разработчиков, проведение code review, выстраивание 
                         процессов разработки и внедрение best practices.
                     </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Section -->
+    <section class="personal" id="personal">
+        <div class="personal__content">
+            <div class="section__header fade-in">
+                <span class="section__label">О себе</span>
+                <h2 class="section__title">За пределами кода</h2>
+                <div class="section__divider"></div>
+            </div>
+
+            <div class="personal__intro fade-in">
+                <p class="personal__intro-text">
+                    «Настоящий мастер — тот, кто одинаково виртуозно владеет и кодом, и чайником. 
+                    Потому что и в программировании, и в чае важна гармония, терпение и понимание сути.»
+                </p>
+            </div>
+
+            <div class="personal__grid">
+                <!-- Tea Mastery -->
+                <div class="personal__card fade-in">
+                    <div class="personal__card-header">
+                        <div class="personal__card-icon">
+                            <i class="fas fa-mug-hot"></i>
+                        </div>
+                        <div>
+                            <h3 class="personal__card-title">Чайное мастерство</h3>
+                            <span class="personal__card-subtitle">Квалификация & Пуэроварение</span>
+                        </div>
+                    </div>
+                    <div class="personal__card-text">
+                        <p>
+                            Сертифицированный чайный мастер с глубокой экспертизой в искусстве 
+                            приготовления и дегустации чая. Специализация — пуэроварение: 
+                            от классической гунфу-ча до авторских методов заваривания выдержанных 
+                            шу и шэн пуэров.
+                        </p>
+                        <p>
+                            Понимание терруара, ферментации и выдержки чая переносится 
+                            и в профессиональную деятельность — как хороший пуэр раскрывается 
+                            со временем, так и архитектура системы обретает глубину 
+                            при правильном подходе.
+                        </p>
+                        <div class="personal__tea-list">
+                            <span class="personal__tea-tag">Шу Пуэр</span>
+                            <span class="personal__tea-tag">Шэн Пуэр</span>
+                            <span class="personal__tea-tag">Гунфу-ча</span>
+                            <span class="personal__tea-tag">Улун</span>
+                            <span class="personal__tea-tag">Да Хун Пао</span>
+                            <span class="personal__tea-tag">Те Гуаньинь</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hobbies -->
+                <div class="personal__card fade-in">
+                    <div class="personal__card-header">
+                        <div class="personal__card-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div>
+                            <h3 class="personal__card-title">Ремёсла и хобби</h3>
+                            <span class="personal__card-subtitle">Кулинария & Пивоварение</span>
+                        </div>
+                    </div>
+                    <div class="personal__card-text">
+                        <p>
+                            <strong>Кулинария</strong> — от азиатской кухни до авторских блюд. 
+                            Эксперименты со вкусами и текстурами, ферментация, копчение, 
+                            работа с огнём. Кулинария как код: точные пропорции, 
+                            но пространство для творчества.
+                        </p>
+                        <p>
+                            <strong>Пивоварение</strong> — домашнее крафтовое пивоварение 
+                            с полным контролем процесса: от затирания солода до карбонизации. 
+                            IPA, стауты, лагеры — каждый сорт как отдельный микросервис 
+                            в экосистеме вкусов.
+                        </p>
+                        <p>
+                            <strong>Животноводство</strong> — забота о живых существах, 
+                            ответственность и понимание природных циклов. 
+                            grounding для баланса с цифровой реальностью.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Fantasy Mascot -->
+                <div class="personal__card personal__card--fantasy fade-in">
+                    <div class="personal__fantasy-content">
+                        <div class="personal__fantasy-text">
+                            <div class="personal__card-header">
+                                <div class="personal__card-icon">
+                                    <i class="fas fa-dragon"></i>
+                                </div>
+                                <div>
+                                    <h3 class="personal__card-title">Идейный маскот</h3>
+                                    <span class="personal__card-subtitle">Legend of Shakhtino</span>
+                                </div>
+                            </div>
+                            <div class="personal__card-text">
+                                <p>
+                                    Кирилл является идейным маскотом фэнтези-вселенной 
+                                    <strong>Legend of Shakhtino</strong> — авторского мира, 
+                                    где переплетаются магия, технологии и эпические приключения.
+                                </p>
+                                <p>
+                                    Как маскот, он олицетворяет мудрость, техническую 
+                                    мощь и чайную гармонию — три столпа, на которых 
+                                    держится любая великая цивилизация, будь то 
+                                    программный проект или фэнтези-королевство.
+                                </p>
+                                <a href="https://shakhtino.fandom.com/ru/wiki/Legend_of_Shakhtino_Вики" 
+                                   class="personal__fantasy-link" target="_blank">
+                                    Перейти на вики Shakhtino <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="personal__fantasy-visual">
+                            <div class="personal__fantasy-emblem">
+                                <i class="fas fa-hat-wizard"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hobbies Grid -->
+            <div class="personal__hobbies">
+                <div class="personal__hobby fade-in">
+                    <div class="personal__hobby-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h4 class="personal__hobby-title">Кулинария</h4>
+                    <p class="personal__hobby-text">Азиатская кухня, ферментация, работа с огнём</p>
+                </div>
+                <div class="personal__hobby fade-in">
+                    <div class="personal__hobby-icon">
+                        <i class="fas fa-beer-mug-empty"></i>
+                    </div>
+                    <h4 class="personal__hobby-title">Пивоварение</h4>
+                    <p class="personal__hobby-text">Крафтовое пиво: IPA, стауты, лагеры</p>
+                </div>
+                <div class="personal__hobby fade-in">
+                    <div class="personal__hobby-icon">
+                        <i class="fas fa-cow"></i>
+                    </div>
+                    <h4 class="personal__hobby-title">Животноводство</h4>
+                    <p class="personal__hobby-text">Забота о живых существах и природных циклах</p>
+                </div>
+                <div class="personal__hobby fade-in">
+                    <div class="personal__hobby-icon">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                    <h4 class="personal__hobby-title">Фэнтези-мир</h4>
+                    <p class="personal__hobby-text">Идейный маскот Legend of Shakhtino</p>
                 </div>
             </div>
         </div>
